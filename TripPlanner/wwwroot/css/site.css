@@ -29,3 +29,34 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+
+.planner-card {
+    background-color: #fff;
+    border-radius: 1rem;
+    padding: 2rem;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, .08);
+}
+
+.map-box {
+    height: 100%;
+    min-height: 450px;
+    border-radius: 1rem;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, .08);
+}
+
+.section-title {
+    text-align: center;
+    font-weight: 700;
+    margin: 3rem 0 1.5rem;
+}
+
+.feature-card {
+    border: none;
+    border-radius: 1rem;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .07);
+    transition: transform .2s;
+}
+
+    .feature-card:hover {
+        transform: translateY(-4px);
+    }

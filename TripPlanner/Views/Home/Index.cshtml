@@ -1,8 +1,80 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Home";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+<section class="row g-4 mt-2 align-items-stretch">
+    <div class="col-lg-5">
+        <div class="planner-card h-100">
+            <h1 class="fw-bold mb-1">Let's plan a trip!</h1>
+            <p class="text-muted mb-4">Choose where and when, and start organizing with your friends.</p>
+
+            <form method="get" asp-controller="Trips" asp-action="New">
+                <div class="planner-field mb-3">
+                    <label for="destination" class="form-label fw-bold">Heading to</label>
+                    <input id="destination" name="destination" class="form-control" placeholder="Country / City / Landmark" />
+                </div>
+
+                <div class="planner-field mb-4">
+                    <label class="form-label fw-bold">Dates</label>
+                    <div class="row g-2">
+                        <div class="col-6">
+                            <input type="date" name="startDate" class="form-control" />
+                        </div>
+                        <div class="col-6">
+                            <input type="date" name="endDate" class="form-control" />
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-lg w-100">Start Planning </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-lg-7">
+        <div id="map" class="map-box"></div>
+    </div>
+</section>
+
+<h2 class="section-title">Why TripPlanner?</h2>
+<section class="row text-center g-4">
+    <div class="col-md-4">
+        <div class="card feature-card h-100 p-3">
+            <div class="card-body">
+                <h5 class="card-title">Plan together</h5>
+                <p class="card-text">Create a trip, set the dates and add your friends as participants.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card feature-card h-100 p-3">
+            <div class="card-body">
+                <h5 class="card-title">Share the tasks</h5>
+                <p class="card-text">Assign activities so everyone knows what to do and by when.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card feature-card h-100 p-3">
+            <div class="card-body">
+                <h5 class="card-title">Stay in sync</h5>
+                <p class="card-text">Comment on activities and follow the progress of the whole trip.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        var map = L.map('map').setView([30, 10], 2);
+
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 18,
+            attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
+    </script>
+}
+
